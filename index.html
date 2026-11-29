@@ -1,4 +1,4 @@
-<!doctype html><n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH</title><style>
+<!doctype html><n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH V3.3.2</title><style>
 :root{
  --bg:#081321;--panel:#111f33;--panel2:#172943;--line:#29415f;--text:#f2f7ff;--muted:#9db2ce;
  --gold:#f2c46d;--cyan:#55d6e8;--blue:#579bff;--purple:#a78bfa;--green:#42d6a4;
@@ -110,8 +110,24 @@ input::placeholder,textarea::placeholder{color:#64748b!important}
 .analysis-legend{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin:8px 0;font-size:13px;color:#334155}.analysis-color{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:7px}
 .analysis-bar-row{display:grid;grid-template-columns:minmax(90px,130px) 1fr minmax(85px,110px);gap:8px;align-items:center;margin:13px 0;color:#334155;font-size:12px}.analysis-bar{height:12px;background:#e9eef5;border-radius:10px;overflow:hidden}.analysis-bar i{display:block;height:100%;border-radius:10px}
 @media(max-width:560px){.analysis-bar-row{grid-template-columns:90px 1fr 85px}.analysis-bar-row .val{font-size:11px}}
+
+/* V3.3.2 polished cashflow interface */
+#cashflow .sectionhead{align-items:center;gap:12px;flex-wrap:wrap}
+#cashflow .card{border-radius:22px;box-shadow:0 12px 30px rgba(31,60,100,.08)}
+#cashflow .trend-kpi{background:linear-gradient(145deg,#f7fbff,#eef5ff);border:1px solid #d9e6f5;border-radius:16px}
+#cashflow .trend-kpi span{color:#526a86;font-size:11px}
+#cashflow .trend-kpi b{color:#182b45}
+#cashflow .item.sortable-row{align-items:center;border:1px solid #e3eaf3;border-radius:16px;background:linear-gradient(145deg,#fff,#f8fbff);padding:13px;margin:7px 0;gap:10px;box-shadow:0 4px 12px rgba(36,64,100,.035)}
+#cashflow .item.sortable-row:last-child{border-bottom:1px solid #e3eaf3}
+.recurring-field{grid-column:1/-1;background:linear-gradient(120deg,#f0fdf8,#eff6ff);border:1px solid #c9e7da;border-radius:16px;padding:13px 15px;display:flex!important;flex-direction:column;gap:6px}
+.recurring-label{display:flex;align-items:center;gap:10px;font-weight:800;color:#145c43!important;font-size:14px!important}
+.recurring-label input{width:22px;height:22px;accent-color:#16835f;margin:0}
+.recurring-field small{color:#52716a;line-height:1.45}
+.recurring-tag{display:inline-flex;align-items:center;gap:4px;background:#e5f6ee;color:#16704f;border:1px solid #c4e7d6;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;margin-top:5px}
+.cashflow-month-note{background:linear-gradient(120deg,#eef7ff,#f6f2ff);border:1px solid #dbe5f5;border-radius:16px;padding:13px 15px;margin:12px 0;color:#344966;font-size:12px;line-height:1.6}
+@media(max-width:560px){#cashflow .item.sortable-row{padding:11px 9px;gap:8px}.recurring-field{padding:12px}}
 </style></head><body><div id="login" class="login card"><div class="eyebrow">私人家庭財富管理</div><h1>ARMANDO <span style="color:var(--gold)">WEALTH</span></h1><p class="muted">你的私人家庭財富管理中心</p><div id="setupArea" class="hidden"><p>首次使用：設定一組獨立密碼。資料將以此密碼加密後儲存在本機。</p><div class="field"><label>設定密碼（至少 8 個字元）</label><input id="newPin" type="password" autocomplete="new-password"></div><div class="field" style="margin-top:10px"><label>再次輸入密碼</label><input id="newPin2" type="password" autocomplete="new-password"></div><button class="btn" style="width:100%;margin-top:14px" onclick="setupVault()">建立私人資料庫</button></div><div id="unlockArea" class="hidden"><div class="field"><label>私人密碼</label><input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlockVault()"></div><button class="btn" style="width:100%;margin-top:14px" onclick="unlockVault()">解鎖財富總覽</button></div><p class="notice" style="margin-top:18px">隱私提醒：這個版本不會把財務資料上傳至 GitHub。請務必記住密碼並定期匯出加密備份；忘記密碼且沒有備份，資料將無法復原。</p></div>
-<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
+<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD · V3.3.2</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
 <section id="overview"><div class="hero"><div class="eyebrow">總淨資產 · TWD</div><div class="big" id="netWorth">NT$0</div><div class="muted" id="valuationDate">依照目前資產估值及匯率換算</div><div class="stats"><div class="stat"><span class="muted">總資產</span><b id="totalAssets">NT$0</b></div><div class="stat"><span class="muted">總負債</span><b id="totalDebt">NT$0</b></div><div class="stat"><span class="muted">資產項目</span><b id="assetCount">0</b></div></div></div>
 <div class="card trend-card"><div class="sectionhead" style="margin:0 0 12px"><div><h3 style="margin:0">財富成長趨勢</h3><div class="muted" style="font-size:11px;margin-top:5px">只呈現已保存的歷史快照，不推估缺失月份</div></div><div class="trend-toolbar"><button class="range-btn active" data-range="12m" onclick="setTrendRange('12m',this)">12個月</button><button class="range-btn" data-range="3y" onclick="setTrendRange('3y',this)">3年</button><button class="range-btn" data-range="5y" onclick="setTrendRange('5y',this)">5年</button><button class="range-btn" data-range="all" onclick="setTrendRange('all',this)">全部</button></div></div>
 <div class="trend-kpis"><div class="trend-kpi"><span>最近快照淨資產</span><b id="trendLatest">—</b></div><div class="trend-kpi"><span>期間淨資產變化</span><b id="trendChange">—</b></div><div class="trend-kpi"><span>期間變化率</span><b id="trendRate">—</b></div></div>
@@ -137,7 +153,7 @@ input::placeholder,textarea::placeholder{color:#64748b!important}
 </div>
 <div class="card" style="margin-top:15px"><div class="row"><h3 style="margin:0">收入來源分布</h3><span class="tag" id="cfCount">0 筆紀錄</span></div><div id="cfBreakdown" style="margin-top:12px"></div></div>
 <div class="sectionhead"><h3>現金收支明細</h3><span class="muted" style="font-size:11px">可新增、編輯及刪除</span></div>
-<div class="card"><div id="cashflowList" class="list"><div class="empty">尚未新增現金流紀錄</div></div></div>
+<div class="cashflow-month-note"><b>每月延續設定：</b>以 2026 年 11 月為母版，只有在 11 月紀錄中勾選「每月延續」的項目才會自動複製到後續月份。已生成或修改的月份不會被覆蓋。</div><div class="card"><div id="cashflowList" class="list"><div class="empty">尚未新增現金流紀錄</div></div></div>
 <div id="cashflowEditor" class="card hidden" style="margin-top:14px">
  <h3 id="cfFormTitle">新增現金紀錄</h3>
  <div class="formgrid">
@@ -148,7 +164,7 @@ input::placeholder,textarea::placeholder{color:#64748b!important}
   <div class="field"><label>幣別</label><select id="cfCurrency" onchange="setCashflowRate()"></select></div>
   <div class="field"><label>金額（原幣）</label><input id="cfAmount" type="number" step="any" min="0" placeholder="輸入實際入帳金額"></div>
   <div class="field"><label>本筆換算匯率（1 外幣 = TWD）</label><input id="cfRate" type="number" step="any" min="0" placeholder="自動帶入目前匯率，可修改"></div>
-  <div class="field"><label>備註</label><input id="cfNote" placeholder="例如：2026年11月票息"></div>
+  <div class="field"><label>備註</label><input id="cfNote" placeholder="例如：2026年11月票息"></div><div class="field recurring-field"><label class="recurring-label"><input id="cfRecurring" type="checkbox"> <span>每月延續</span></label><small>勾選後，從 2026 年 11 月母版延續至後續月份；每月可個別修改。</small></div>
  </div>
  <div class="notice" style="margin-top:12px">每筆紀錄會保存當時使用的匯率，之後更新匯率不會改寫過去月份的現金流。資料與資產明細一樣，會加密保存在本機。</div>
  <div class="actions"><button class="btn" onclick="saveCashflow()">儲存紀錄</button><button class="btn secondary" onclick="closeCashflowForm()">取消</button></div>
@@ -180,7 +196,7 @@ function openCashflowForm(id=null){
  $('cfCurrency').value=x?.currency||'TWD';
  $('cfAmount').value=x?.amount??'';
  $('cfRate').value=x?.rate??(state.rates[$('cfCurrency').value]||1);
- $('cfNote').value=x?.note||'';
+ $('cfNote').value=x?.note||''; $('cfRecurring').checked=!!x?.recurring;
  $('cashflowEditor').classList.remove('hidden');$('cashflowEditor').scrollTop=0;
 }
 function closeCashflowForm(){editingCashflow=null;$('cashflowEditor').classList.add('hidden')}
@@ -190,17 +206,35 @@ async function saveCashflow(){
  if(!$('cfDate').value)return toast('請選擇入帳日期');
  if(!Number.isFinite(amount)||amount<=0)return toast('請輸入大於 0 的金額');
  if(!Number.isFinite(rate)||rate<=0)return toast('請輸入有效匯率');
- const obj={id:editingCashflow||crypto.randomUUID(),direction:$('cfDirection').value,category:$('cfCategory').value,source:$('cfSource').value.trim(),date:$('cfDate').value,currency:$('cfCurrency').value,amount,rate,note:$('cfNote').value.trim(),updated:new Date().toISOString()};
+ const obj={id:editingCashflow||crypto.randomUUID(),direction:$('cfDirection').value,category:$('cfCategory').value,source:$('cfSource').value.trim(),date:$('cfDate').value,currency:$('cfCurrency').value,amount,rate,note:$('cfNote').value.trim(),recurring:$('cfRecurring').checked,updated:new Date().toISOString()};
  state.cashflows=Array.isArray(state.cashflows)?state.cashflows:[];
  const i=state.cashflows.findIndex(v=>v.id===obj.id);
  if(i>=0)state.cashflows[i]=obj;else state.cashflows.push(obj);
  await persist();closeCashflowForm();renderCashflows();toast('現金流紀錄已加密保存');
 }
 function cashflowTwd(x){return Number(x.amount||0)*Number(x.rate||state.rates[x.currency]||1)}
+// November 2026 is the user's initial recurring-template month. Copies are never overwritten.
+const RECUR_TEMPLATE_MONTH='2026-11';
+function generateRecurringForMonth(targetMonth){
+ if(!targetMonth || targetMonth<=RECUR_TEMPLATE_MONTH)return false;
+ const templates=(state.cashflows||[]).filter(x=>(x.date||'').slice(0,7)===RECUR_TEMPLATE_MONTH && x.recurring && !x.recurringSourceId);
+ if(!templates.length)return false;
+ let changed=false;
+ templates.forEach(t=>{
+  const already=(state.cashflows||[]).some(x=>x.recurringSourceId===t.id && (x.date||'').slice(0,7)===targetMonth);
+  if(already)return;
+  const day=(t.date||'').slice(8,10)||'01';
+  const maxDay=new Date(Number(targetMonth.slice(0,4)),Number(targetMonth.slice(5,7)),0).getDate();
+  const date=targetMonth+'-'+String(Math.min(Number(day),maxDay)).padStart(2,'0');
+  state.cashflows.push({...t,id:crypto.randomUUID(),date,recurring:false,recurringSourceId:t.id,updated:new Date().toISOString()});
+  changed=true;
+ });
+ return changed;
+}
 function renderCashflows(){
  if(!$('cashflowList'))return;
  state.cashflows=Array.isArray(state.cashflows)?state.cashflows:[];
- const month=$('cfMonth')?.value||new Date().toISOString().slice(0,7),year=month.slice(0,4);
+ const month=$('cfMonth')?.value||new Date().toISOString().slice(0,7),year=month.slice(0,4);if(generateRecurringForMonth(month))persist();
  const monthRows=state.cashflows.filter(x=>(x.date||'').slice(0,7)===month);
  const yearRows=state.cashflows.filter(x=>(x.date||'').slice(0,4)===year);
  const sum=(arr,d)=>arr.filter(x=>x.direction===d).reduce((s,x)=>s+cashflowTwd(x),0);
@@ -213,7 +247,7 @@ function renderCashflows(){
  const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...entries.map(x=>x[1]));
  $('cfBreakdown').innerHTML=entries.map(([k,v],i)=>`<div class="row" style="font-size:12px"><span>${esc(k)}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${v/max*100}%;background:linear-gradient(90deg,${['#55d6e8','#579bff','#a78bfa','#42d6a4','#ff9d62'][i%5]},#f2c46d)"></i></div>`).join('')||'<div class="empty">所選月份尚無收入紀錄</div>';
  const shown=all.filter(x=>(x.date||'').slice(0,7)===month);
- $('cashflowList').innerHTML=shown.map(x=>`<div class="item sortable-row" data-sort-id="${x.id}"><button class="sort-handle" aria-label="拖拉排序">⠿</button><div style="min-width:0;flex:1"><b>${esc(x.source||x.category)}</b><div class="muted" style="font-size:11px;margin-top:3px">${esc(x.date)} · ${esc(x.category)} · ${x.currency}${x.note?' · '+esc(x.note):''}</div><div class="muted" style="font-size:11px">折合 ${fmt(cashflowTwd(x))} · 匯率 ${Number(x.rate||1)}</div></div><div style="text-align:right;min-width:115px"><b class="amount" style="color:${x.direction==='income'?'#42d6a4':'#ff9d62'}">${x.direction==='income'?'+':'−'}${money(x.amount,x.currency)}</b><div class="actions" style="justify-content:flex-end;margin-top:6px"><button class="btn secondary small" onclick="openCashflowForm('${x.id}')">編輯</button><button class="btn danger small" onclick="deleteCashflow('${x.id}')">刪除</button></div></div></div>`).join('')||'<div class="empty">這個月份尚無現金收支紀錄。可以新增 FCN 票息、存款利息或其他現金流。</div>';attachSortable($('cashflowList'),'cashflows');
+ $('cashflowList').innerHTML=shown.map(x=>`<div class="item sortable-row" data-sort-id="${x.id}"><button class="sort-handle" aria-label="拖拉排序">⠿</button><div style="min-width:0;flex:1"><b>${esc(x.source||x.category)}</b><div class="muted" style="font-size:11px;margin-top:3px">${esc(x.date)} · ${esc(x.category)} · ${x.currency}${x.note?' · '+esc(x.note):''}</div>${x.recurring?'<span class=\"recurring-tag\">↻ 每月</span>':''}<div class="muted" style="font-size:11px">折合 ${fmt(cashflowTwd(x))} · 匯率 ${Number(x.rate||1)}</div></div><div style="text-align:right;min-width:115px"><b class="amount" style="color:${x.direction==='income'?'#42d6a4':'#ff9d62'}">${x.direction==='income'?'+':'−'}${money(x.amount,x.currency)}</b><div class="actions" style="justify-content:flex-end;margin-top:6px"><button class="btn secondary small" onclick="openCashflowForm('${x.id}')">編輯</button><button class="btn danger small" onclick="deleteCashflow('${x.id}')">刪除</button></div></div></div>`).join('')||'<div class="empty">這個月份尚無現金收支紀錄。可以新增 FCN 票息、存款利息或其他現金流。</div>';attachSortable($('cashflowList'),'cashflows');
 }
 async function deleteCashflow(id){if(!confirm('確定刪除這筆現金流紀錄？'))return;state.cashflows=(state.cashflows||[]).filter(x=>x.id!==id);await persist();renderCashflows();toast('現金流紀錄已刪除')}
 
