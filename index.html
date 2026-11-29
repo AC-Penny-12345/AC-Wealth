@@ -1,4 +1,4 @@
-<!doctype html><n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH V3.3.3</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH V3.3.6 Contrast Edition</title><style>
 :root{
  --bg:#081321;--panel:#111f33;--panel2:#172943;--line:#29415f;--text:#f2f7ff;--muted:#9db2ce;
  --gold:#f2c46d;--cyan:#55d6e8;--blue:#579bff;--purple:#a78bfa;--green:#42d6a4;
@@ -173,8 +173,117 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(43,154,185,.18)!i
 .toast{background:linear-gradient(120deg,#dff7ed,#e4f3ff)!important;color:#1d6551!important;border:1px solid #c7e8da}
 @media(max-width:680px){.hero{padding:22px!important}.tab{padding:9px 12px!important}.wrap{padding:15px 13px 60px}}
 
+
+/* V3.3.4 Apple-inspired clarity refinement: light surfaces, high contrast */
+:root{--ink:#17243a;--text:#17243a;--muted:#53657b;--line:#d8e2ee}
+body{background:#f5f7fa!important;color:#17243a!important}
+#overview #allocation,#allocation,.allocation,.allocation *{color:#17243a!important}
+#allocation .row,#allocation .item,#allocation span,#allocation b{color:#17243a!important}
+#allocation .muted,#allocation small,#allocation label{color:#53657b!important}
+#allocation .bar{background:#e5ebf3!important}
+#allocation .bar i{box-shadow:none!important}
+#analysisBars .analysis-bar{background:#e8edf3!important;border:1px solid #e0e7ef}
+#analysisBars .analysis-bar i{box-shadow:none!important}
+#analysisBars .analysis-bar-row,#analysisBars .analysis-bar-row span,#analysisBars .val{color:#25364d!important;font-weight:650}
+#analysisBars .analysis-bar-row .val{font-variant-numeric:tabular-nums}
+#analysis .card{background:#fff!important;color:#17243a!important}
+#analysis .card h3{color:#203752!important}
+#analysis .muted,#analysis .sub{color:#53657b!important}
+.analysis-legend{color:#24364d!important;font-weight:600}
+.analysis-legend b,.analysis-legend span:last-child{color:#24364d!important}
+.analysis-color{border:1px solid rgba(30,45,65,.12)}
+.analysis-donut{box-shadow:0 7px 18px rgba(32,52,80,.09)!important}
+.analysis-donut-inner{background:#fff!important;color:#17243a!important;border:1px solid #e3e9f0!important}
+.analysis-donut-inner b,.analysis-donut-inner span{color:#17243a!important}
+.chart-legend,.trend-toolbar .range-btn{color:#43556b!important}
+.item,.row{color:#17243a!important}
+.amount{color:#17243a!important;font-weight:750}
+
+/* V3.3.6 DESIGN REVIEW — eight-person product design synthesis */
+:root{
+ --ink:#17263d;--text:#17263d;--muted:#5a6b80;--line:#e1e8f0;
+ --gold:#a66b19;--cyan:#158c9d;--blue:#4676c9;--purple:#8065ba;
+ --green:#25846b;--orange:#c47b3c;--pink:#bd6688;--red:#b84d5b;
+ --shadow:0 10px 28px rgba(32,56,86,.075)
+}
+html{scroll-behavior:smooth}
+body{background:#f4f7fb!important;color:#17263d!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Segoe UI,sans-serif!important;letter-spacing:.005em}
+.wrap{max-width:1260px;padding:24px 20px 90px}
+.top{margin-bottom:23px;align-items:center}
+.brand{font-size:22px;font-weight:850;letter-spacing:1.65px;color:#20334f}
+.brand span{background:linear-gradient(100deg,#138b9c,#4779c9 55%,#8166b7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.sub{font-size:11px;letter-spacing:1.05px;color:#66768b!important}
+.pill{background:#fff;border:1px solid #dbe5ef;color:#38536f;box-shadow:0 3px 10px rgba(38,62,90,.035);font-weight:700}
+.hero{background:linear-gradient(135deg,#fff 0%,#f2f8ff 60%,#f8f4ff 100%)!important;border:1px solid #dbe5f0!important;border-radius:28px!important;padding:30px!important;box-shadow:0 16px 40px rgba(40,66,104,.085)!important}
+.hero:after{width:380px;height:380px;right:-130px;top:-180px;background:radial-gradient(circle,rgba(116,151,216,.14),transparent 68%)!important}
+.eyebrow{color:#59739a!important;letter-spacing:1.7px!important;font-size:11px!important;font-weight:800}
+.big{font-size:clamp(36px,6vw,54px)!important;letter-spacing:-1.7px!important;background:linear-gradient(95deg,#172c49,#366d9d 54%,#6958a4)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero .muted{color:#536982!important}
+.stats{gap:16px;margin-top:26px}
+.stat{border-top:1px solid #dce6f1!important;padding-top:14px}
+.stat span{font-size:12px;color:#657890!important}
+.stat b{font-size:21px;color:#233b59!important;font-weight:800}
+.grid{gap:18px}
+.card{background:#fff!important;border:1px solid #e0e8f1!important;border-radius:23px!important;padding:20px!important;box-shadow:0 8px 25px rgba(36,60,92,.055)!important;transition:box-shadow .2s ease,transform .2s ease!important}
+@media(hover:hover){.card:hover{box-shadow:0 13px 30px rgba(36,60,92,.085)!important;transform:translateY(-1px)}}
+.card h3{font-size:15px;font-weight:800;color:#263c59!important;letter-spacing:.12px}
+.sectionhead{margin:27px 0 14px;gap:12px}
+.sectionhead h2,.sectionhead h3{color:#263b59!important;font-weight:800}
+.tabs{gap:8px;padding:4px 0 17px;scrollbar-width:none}
+.tab{border:1px solid #dfe7f0!important;background:#fff!important;color:#526782!important;border-radius:15px!important;padding:11px 16px!important;font-weight:760!important;box-shadow:0 3px 10px rgba(32,57,88,.035)!important}
+.tab.active{background:linear-gradient(115deg,#e3f5f7,#e8edff 58%,#f1e9fa)!important;color:#274668!important;border-color:#cbddec!important;box-shadow:0 7px 16px rgba(56,97,145,.10)!important}
+.btn{background:linear-gradient(115deg,#f4d58f,#f4bc82)!important;color:#3b3426!important;border-radius:13px!important;font-weight:850!important;box-shadow:0 5px 13px rgba(175,125,48,.13)!important;border:1px solid #edd09a!important}
+.btn.secondary{background:#f0f5fb!important;color:#36516f!important;border:1px solid #d8e4f0!important;box-shadow:none!important}
+.btn.danger{background:#fff2f3!important;color:#a44452!important;border-color:#f0d1d6!important}
+.btn.small{border-radius:11px!important}
+input,select,textarea{background:#fff!important;color:#17263d!important;border:1px solid #ccd8e6!important;border-radius:13px!important;padding:12px!important;box-shadow:inset 0 1px 2px rgba(35,60,90,.025)!important}
+input::placeholder,textarea::placeholder{color:#77869a!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(35,145,166,.13)!important;border-color:#49a0b2!important}
+.field label{color:#53677f!important;font-weight:750!important;font-size:12px!important}
+.notice{background:linear-gradient(120deg,#f1f8ff,#f6f3ff)!important;color:#405873!important;border:1px solid #dce6f2!important;border-radius:16px!important}
+.tag{background:#fff5e5!important;color:#8a5b1e!important;border:1px solid #f0dfbd!important;border-radius:999px!important;font-weight:750}
+.range-btn{background:#fff!important;color:#506680!important;border:1px solid #dce5ef!important;border-radius:12px!important;padding:8px 12px!important}
+.range-btn.active{background:linear-gradient(120deg,#e1f4f7,#e7edff)!important;color:#335477!important;border-color:#cbddec!important}
+.trend-card{margin-top:16px}
+.trend-kpis{gap:12px}
+.trend-kpi{background:linear-gradient(145deg,#f5fbff,#f3f5ff)!important;border:1px solid #e0e8f3!important;border-radius:17px!important;padding:13px!important}
+.trend-kpi span{color:#5c718b!important;font-size:11px!important;font-weight:700}
+.trend-kpi b{color:#203b5b!important;font-size:17px!important;font-weight:850}
+.chart-legend{color:#566a83!important}
+.chart-legend i{width:9px;height:9px}
+.bar{background:#e9eef5!important;border-radius:999px!important}
+.bar i{background:linear-gradient(90deg,#20a6b5,#5483d7,#8c70bf)!important;box-shadow:none!important}
+#allocation .row,#allocation span,#allocation b,#allocation small,#allocation label{color:#253a57!important}
+#allocation .muted,#allocation small{color:#64758a!important}
+.analysis-donut{box-shadow:0 10px 24px rgba(40,65,95,.10)!important;border:4px solid #fff!important}
+.analysis-donut-inner{border:1px solid #e3e9f1!important;box-shadow:0 2px 8px rgba(30,50,80,.04)!important}
+.analysis-legend{color:#344b67!important;font-weight:650!important}
+.analysis-legend b,.analysis-legend span:last-child{color:#243b58!important;font-weight:800!important}
+.analysis-bar-row{color:#354b65!important;font-weight:650!important}
+.analysis-bar{background:#edf1f6!important;border:1px solid #e2e8f0!important;height:13px!important}
+.analysis-bar i{border-radius:999px!important}
+.analysis-color{border:1px solid rgba(30,45,65,.1)!important}
+.item{border-color:#e6ecf3!important;color:#263b58!important}
+.amount{color:#203a58!important;font-weight:800!important}
+.sort-handle{background:#f3f7fb!important;color:#536f8b!important;border-color:#dce5ef!important;border-radius:11px!important}
+#cashflow .item.sortable-row{background:#fff!important;border:1px solid #e2eaf3!important;box-shadow:0 4px 13px rgba(37,63,95,.035)!important;border-radius:18px!important}
+.recurring-field{background:linear-gradient(120deg,#effaf6,#f1f7ff)!important;border-color:#d3e9df!important}
+.recurring-label{color:#216b56!important}
+.recurring-tag{background:#e5f5ed!important;color:#26735a!important}
+.cashflow-month-note{background:linear-gradient(120deg,#f0f8ff,#f6f3ff)!important;color:#425a77!important;border-color:#dce6f3!important}
+#editor,#cashflowEditor{border:1px solid #dce6f1!important;border-radius:25px!important;background:#fff!important;box-shadow:0 25px 65px rgba(25,45,75,.24)!important;color:#17263d!important}
+#editor .card,#cashflowEditor .card{box-shadow:none!important}
+.toast{background:linear-gradient(120deg,#e5f7ef,#e8f3ff)!important;color:#215f4b!important;border:1px solid #d1e8dd!important;border-radius:15px!important}
+.empty,.snapshot-empty{color:#62758b!important}
+.snapshot-empty{background:#f8fbfe!important;border:1px dashed #d4e0ec!important;border-radius:16px!important}
+.foot{color:#75869b!important}
+#login{background:#fff!important;border:1px solid #dce6f1!important;border-radius:26px!important;box-shadow:0 18px 42px rgba(36,60,92,.09)!important}
+#login h1{color:#203650!important}
+@media(max-width:680px){.wrap{padding:16px 13px 65px!important}.hero{padding:23px!important;border-radius:24px!important}.stats{gap:8px}.stat b{font-size:17px}.card{padding:17px!important;border-radius:20px!important}.tab{padding:10px 13px!important}.trend-kpi b{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
 </style></head><body><div id="login" class="login card"><div class="eyebrow">私人家庭財富管理</div><h1>ARMANDO <span style="color:var(--gold)">WEALTH</span></h1><p class="muted">你的私人家庭財富管理中心</p><div id="setupArea" class="hidden"><p>首次使用：設定一組獨立密碼。資料將以此密碼加密後儲存在本機。</p><div class="field"><label>設定密碼（至少 8 個字元）</label><input id="newPin" type="password" autocomplete="new-password"></div><div class="field" style="margin-top:10px"><label>再次輸入密碼</label><input id="newPin2" type="password" autocomplete="new-password"></div><button class="btn" style="width:100%;margin-top:14px" onclick="setupVault()">建立私人資料庫</button></div><div id="unlockArea" class="hidden"><div class="field"><label>私人密碼</label><input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlockVault()"></div><button class="btn" style="width:100%;margin-top:14px" onclick="unlockVault()">解鎖財富總覽</button></div><p class="notice" style="margin-top:18px">隱私提醒：這個版本不會把財務資料上傳至 GitHub。請務必記住密碼並定期匯出加密備份；忘記密碼且沒有備份，資料將無法復原。</p></div>
-<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD · V3.3.3</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
+<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD · V3.3.6</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
 <section id="overview"><div class="hero"><div class="eyebrow">總淨資產 · TWD</div><div class="big" id="netWorth">NT$0</div><div class="muted" id="valuationDate">依照目前資產估值及匯率換算</div><div class="stats"><div class="stat"><span class="muted">總資產</span><b id="totalAssets">NT$0</b></div><div class="stat"><span class="muted">總負債</span><b id="totalDebt">NT$0</b></div><div class="stat"><span class="muted">資產項目</span><b id="assetCount">0</b></div></div></div>
 <div class="card trend-card"><div class="sectionhead" style="margin:0 0 12px"><div><h3 style="margin:0">財富成長趨勢</h3><div class="muted" style="font-size:11px;margin-top:5px">只呈現已保存的歷史快照，不推估缺失月份</div></div><div class="trend-toolbar"><button class="range-btn active" data-range="12m" onclick="setTrendRange('12m',this)">12個月</button><button class="range-btn" data-range="3y" onclick="setTrendRange('3y',this)">3年</button><button class="range-btn" data-range="5y" onclick="setTrendRange('5y',this)">5年</button><button class="range-btn" data-range="all" onclick="setTrendRange('all',this)">全部</button></div></div>
 <div class="trend-kpis"><div class="trend-kpi"><span>最近快照淨資產</span><b id="trendLatest">—</b></div><div class="trend-kpi"><span>期間淨資產變化</span><b id="trendChange">—</b></div><div class="trend-kpi"><span>期間變化率</span><b id="trendRate">—</b></div></div>
@@ -340,8 +449,35 @@ function attachSortable(container,collection){
   };
  });
 }
-function renderAnalysis(){if(!$('analysisPie'))return;const palette=['#2563eb','#059669','#7c3aed','#d97706','#db2777','#0891b2','#65a30d','#ea580c','#4f46e5','#64748b'];let t=totals(),cats={},curr={};state.assets.filter(a=>a.kind==='asset').forEach(a=>{cats[a.category]=(cats[a.category]||0)+twd(a);curr[a.currency]=(curr[a.currency]||0)+twd(a)});let ce=Object.entries(cats).sort((a,b)=>b[1]-a[1]),cu=Object.entries(curr).sort((a,b)=>b[1]-a[1]),total=ce.reduce((s,x)=>s+x[1],0);let pos=0,segments=ce.map((x,i)=>{let start=pos;pos+=total?x[1]/total*100:0;return `${palette[i%palette.length]} ${start}% ${pos}%`});$('analysisPie').innerHTML=ce.length?`<div class="analysis-donut" style="background:conic-gradient(${segments.join(',')})"><div class="analysis-donut-inner"><b style="font-size:19px">${ce.length}</b><span style="font-size:12px">資產類別</span><span style="font-size:11px;margin-top:4px">${fmtShort(total)}</span></div></div>${ce.map(([k,v],i)=>`<div class="analysis-legend"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><b>${fmtShort(v)}</b><span>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')}`:'<div class="empty">尚無資產資料</div>';const max=Math.max(1,...ce.map(x=>x[1]));$('analysisBars').innerHTML=ce.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${esc(k)}</span><div class="analysis-bar"><i style="width:${v/max*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';const cm=Math.max(1,...cu.map(x=>x[1]));$('analysisCurrency').innerHTML=cu.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${k}</span><div class="analysis-bar"><i style="width:${v/cm*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}<br>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';$('analysisDetail').innerHTML=ce.map(([k,v],i)=>`<div class="item"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><div style="text-align:right"><b>${fmt(v)}</b><div class="muted" style="font-size:12px">${total?(v/total*100).toFixed(2):0}%</div></div></div>`).join('')||'<div class="empty">尚無資產資料</div>';}
+function renderAnalysis(){if(!$('analysisPie'))return;const palette=['#3978C6','#36A486','#8B72CC','#E3A04B','#D66A91','#49A6B8','#83A94B','#D47A55','#6479B8','#8796A8'];let t=totals(),cats={},curr={};state.assets.filter(a=>a.kind==='asset').forEach(a=>{cats[a.category]=(cats[a.category]||0)+twd(a);curr[a.currency]=(curr[a.currency]||0)+twd(a)});let ce=Object.entries(cats).sort((a,b)=>b[1]-a[1]),cu=Object.entries(curr).sort((a,b)=>b[1]-a[1]),total=ce.reduce((s,x)=>s+x[1],0);let pos=0,segments=ce.map((x,i)=>{let start=pos;pos+=total?x[1]/total*100:0;return `${palette[i%palette.length]} ${start}% ${pos}%`});$('analysisPie').innerHTML=ce.length?`<div class="analysis-donut" style="background:conic-gradient(${segments.join(',')})"><div class="analysis-donut-inner"><b style="font-size:19px">${ce.length}</b><span style="font-size:12px">資產類別</span><span style="font-size:11px;margin-top:4px">${fmtShort(total)}</span></div></div>${ce.map(([k,v],i)=>`<div class="analysis-legend"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><b>${fmtShort(v)}</b><span>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')}`:'<div class="empty">尚無資產資料</div>';const max=Math.max(1,...ce.map(x=>x[1]));$('analysisBars').innerHTML=ce.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${esc(k)}</span><div class="analysis-bar"><i style="width:${v/max*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';const cm=Math.max(1,...cu.map(x=>x[1]));$('analysisCurrency').innerHTML=cu.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${k}</span><div class="analysis-bar"><i style="width:${v/cm*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}<br>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';$('analysisDetail').innerHTML=ce.map(([k,v],i)=>`<div class="item"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><div style="text-align:right"><b>${fmt(v)}</b><div class="muted" style="font-size:12px">${total?(v/total*100).toFixed(2):0}%</div></div></div>`).join('')||'<div class="empty">尚無資產資料</div>';}
 
 async function fetchLatestRates(){const btn=$('fetchRatesBtn');if(btn){btn.disabled=true;btn.textContent='更新中…'}try{const res=await fetch('https://api.frankfurter.dev/v1/latest?base=TWD');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const targets=CURRENCIES.filter(c=>c!=='TWD');for(const c of targets){const perTwd=data.rates?.[c];if(perTwd&&Number(perTwd)>0)state.rates[c]=1/Number(perTwd)}state.rates.TWD=1;await persist();renderRates();renderAll();$('rateUpdated').textContent='資料日期：'+(data.date||'最新可用日期')+' · 更新成功';$('rateStatus').textContent='自動更新成功';toast('最新參考匯率已更新並保存')}catch(e){$('rateUpdated').textContent='更新失敗：請檢查網路，或繼續手動設定匯率';$('rateStatus').textContent='更新失敗';toast('匯率抓取失敗，現有匯率未更動')}finally{if(btn){btn.disabled=false;btn.textContent='↻ 更新最新匯率'}}}
 function renderRates(){$('rateFields').innerHTML=CURRENCIES.filter(c=>c!=='TWD').map(c=>`<div class="field"><label>1 ${c} = TWD</label><input id="rate_${c}" type="number" step="any" value="${state.rates[c]||''}"></div>`).join('')}async function saveRates(){CURRENCIES.filter(c=>c!=='TWD').forEach(c=>{let v=Number($('rate_'+c).value);if(v>0)state.rates[c]=v});state.rates.TWD=1;await persist();renderAll();toast('匯率已更新')}async function resetRates(){if(!confirm('恢復參考匯率？'))return;state.rates={...DEFAULT_RATES};await persist();renderAll();toast('已恢復參考匯率')}async function exportBackup(){let p=$('backupPass').value;if(p.length<8)return toast('備份密碼至少 8 個字元');let blob=await encrypt(state,p),file=new Blob([JSON.stringify(blob)],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='armando-wealth-backup-'+new Date().toISOString().slice(0,10)+'.awbak';a.click();URL.revokeObjectURL(url);toast('加密備份已下載')}async function importBackup(){let f=$('backupFile').files[0],p=$('restorePass').value;if(!f||p.length<1)return toast('請選擇檔案並輸入備份密碼');try{let d=await decrypt(JSON.parse(await f.text()),p);if(!Array.isArray(d.assets)||!d.rates)throw Error();d.snapshots=Array.isArray(d.snapshots)?d.snapshots:[];d.cashflows=Array.isArray(d.cashflows)?d.cashflows:[];if(!confirm('還原將覆蓋目前資料，確定繼續？'))return;state=d;await persist();renderAll();toast('備份還原成功')}catch(e){toast('備份密碼錯誤或檔案格式不正確')}}async function deleteVault(){if(!confirm('這會永久刪除目前裝置的加密資料庫。若沒有備份將無法復原。確定？'))return;localStorage.removeItem('aw_vault');location.reload()}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}init();
-</script></body></html>
+</script>
+<style id="v336-contrast-design">
+/* V3.3.6 Contrast-forward palette: visual layer only */
+:root{--cobalt:#2457D6;--teal:#087F8C;--amber:#B66A12;--ink:#14243B;--muted:#52647B;--paper:#F3F6FB;--line:#D5DFEC;}
+body{background:linear-gradient(145deg,#E9F0FA 0%,#F5F7FB 42%,#EDF3F9 100%)!important;color:var(--ink)!important}
+#app{color:var(--ink)} .top{background:linear-gradient(120deg,#102B50,#1E4D91)!important;color:white!important;border:1px solid #163D72!important;box-shadow:0 12px 28px #153b701f!important}
+.top .sub{color:#D3E3F8!important}.top .pill{background:#D8F3F0!important;color:#075B61!important;border:1px solid #86D7CE!important}
+.tabs{background:#DCE6F4!important;border:1px solid #B8C9DF!important;padding:5px!important;border-radius:16px!important}
+.tab{color:#344B68!important;font-weight:700!important}.tab.active{background:#214FBA!important;color:#fff!important;box-shadow:0 3px 9px #214fba40!important}
+.card{background:#fff!important;border:1px solid #CFD9E7!important;box-shadow:0 6px 18px #19395b12!important;border-radius:18px!important;color:#162842!important}
+.card h3,.sectionhead h3{color:#173A70!important;font-weight:800!important}.sectionhead{border-left:5px solid var(--cobalt)!important;padding-left:12px!important}
+.muted,.subtle,.caption{color:#52647B!important}.amount,.val{color:#132E55!important;font-weight:800!important}
+.btn:not(.secondary):not(.danger){background:linear-gradient(135deg,#2457D6,#1743A5)!important;color:white!important;border:1px solid #1743A5!important;box-shadow:0 4px 10px #2457d630!important}
+.btn.secondary{background:#E5EDF8!important;color:#214B83!important;border:1px solid #B9CBE2!important;font-weight:700!important}
+.btn.danger{background:#FCE8E8!important;color:#9E2929!important;border:1px solid #E7B8B8!important}
+input,select,textarea{background:#F8FAFD!important;color:#14243B!important;border:1px solid #B9C9DD!important}input:focus,select:focus,textarea:focus{outline:3px solid #AFC8FF!important;border-color:#2457D6!important}
+.notice,.cashflow-month-note{background:#E5F1FF!important;color:#1A477C!important;border:1px solid #B8D4F3!important;border-left:5px solid #3174D8!important;border-radius:14px!important}
+.tag,.recurring-tag{background:#DDF4ED!important;color:#126A50!important;border:1px solid #A8DCC9!important;font-weight:800!important}
+.analysis-legend,.analysis-bar-row{color:#243B59!important}.analysis-color{border:1px solid #ffffff!important;box-shadow:0 0 0 1px #9EACC0!important}
+.item{background:#F8FAFD!important;border:1px solid #D6E0EC!important;border-radius:14px!important}.item b{color:#183658!important}
+/* Three accents per page: blue structural, teal positive, amber attention */
+#overview .card:nth-of-type(1){border-top:4px solid #2457D6!important}#overview .card:nth-of-type(2){border-top:4px solid #087F8C!important}#overview .card:nth-of-type(3){border-top:4px solid #B66A12!important}
+#assets .card{border-top:4px solid #2457D6!important}#analysis .card:nth-of-type(1){border-top:4px solid #2457D6!important}#analysis .card:nth-of-type(2){border-top:4px solid #087F8C!important}#analysis .card:nth-of-type(3){border-top:4px solid #B66A12!important}
+#cashflow .card:nth-of-type(1){border-top:4px solid #087F8C!important}#cashflow .card:nth-of-type(2){border-top:4px solid #2457D6!important}#cashflow .card:nth-of-type(3){border-top:4px solid #B66A12!important}
+#rates .card{border-top:4px solid #B66A12!important}#backup .card{border-top:4px solid #2457D6!important}
+@media(max-width:600px){body{background:#F1F5FA!important}.card{box-shadow:0 4px 12px #19395b10!important}.tabs{background:#DCE6F4!important}}
+</style>
+</body></html>
