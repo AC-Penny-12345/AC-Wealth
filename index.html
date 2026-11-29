@@ -1,4 +1,4 @@
-<!doctype html><n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH V3.3.2</title><style>
+<!doctype html><n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ARMANDO WEALTH"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>ARMANDO WEALTH V3.3.3</title><style>
 :root{
  --bg:#081321;--panel:#111f33;--panel2:#172943;--line:#29415f;--text:#f2f7ff;--muted:#9db2ce;
  --gold:#f2c46d;--cyan:#55d6e8;--blue:#579bff;--purple:#a78bfa;--green:#42d6a4;
@@ -126,8 +126,55 @@ input::placeholder,textarea::placeholder{color:#64748b!important}
 .recurring-tag{display:inline-flex;align-items:center;gap:4px;background:#e5f6ee;color:#16704f;border:1px solid #c4e7d6;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;margin-top:5px}
 .cashflow-month-note{background:linear-gradient(120deg,#eef7ff,#f6f2ff);border:1px solid #dbe5f5;border-radius:16px;padding:13px 15px;margin:12px 0;color:#344966;font-size:12px;line-height:1.6}
 @media(max-width:560px){#cashflow .item.sortable-row{padding:11px 9px;gap:8px}.recurring-field{padding:12px}}
+
+/* V3.3.3 Atelier Color Refresh — vibrant, clear, premium light theme */
+:root{--text:#17233b;--muted:#596b83;--line:#dbe5f1;--gold:#b87918;--cyan:#078aa3;--blue:#3268d5;--purple:#7755c7;--green:#13845e;--orange:#cb682b;--pink:#bd4c83;--red:#c13d53;--shadow:0 12px 30px rgba(42,67,108,.09)}
+body{background:radial-gradient(ellipse at 5% 0%,rgba(80,180,210,.12),transparent 30%),radial-gradient(ellipse at 95% 8%,rgba(155,120,225,.13),transparent 27%),linear-gradient(180deg,#f7faff 0%,#f0f5fb 100%)!important;color:#17233b!important}
+.wrap{max-width:1240px;padding-top:22px}
+.brand{letter-spacing:1.7px;font-size:21px}.brand span{background:linear-gradient(90deg,#0e9bb1,#5978df 50%,#9a63c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#64758c!important}
+.top{margin-bottom:20px}
+.pill{background:linear-gradient(120deg,#e9f8f5,#eef4ff);border-color:#cde5e7;color:#286578;font-weight:750}
+.hero{background:linear-gradient(125deg,#e8f8ff 0%,#eef2ff 54%,#f8edff 100%)!important;border:1px solid #d8e5f7!important;border-radius:26px;box-shadow:0 16px 38px rgba(71,107,162,.12);padding:28px}
+.hero:after{background:radial-gradient(circle,rgba(104,130,235,.18),rgba(104,130,235,0) 68%)}
+.hero .eyebrow{color:#5271b7!important;font-weight:800;letter-spacing:1.8px}
+.hero .big{background:linear-gradient(90deg,#203b66,#327aa4 48%,#7954ad)!important;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero .muted{color:#546984!important}
+.stats{gap:12px}.stat{border-top:1px solid rgba(92,130,175,.22);padding-top:12px}.stat b{color:#233c63!important}
+.card{border:1px solid #dce6f2!important;border-radius:21px!important;box-shadow:0 10px 26px rgba(40,66,108,.065)!important;background:linear-gradient(160deg,#fff 0%,#fbfdff 100%)!important;transition:transform .18s ease,box-shadow .18s ease}
+.card h3{color:#253b5d;letter-spacing:.3px}
+#overview .card h3:before{background:linear-gradient(180deg,#26b5c5,#6c79e8,#b16aca)!important}
+.sectionhead{margin:26px 0 13px}.sectionhead h2,.sectionhead h3{color:#263d60}
+.grid{gap:17px}
+.tabs{gap:9px;padding:5px 0 16px}
+.tab{border:1px solid #dce5f0!important;background:#fff!important;color:#526782!important;border-radius:15px!important;padding:10px 15px!important;font-weight:750;box-shadow:0 3px 10px rgba(35,65,110,.04);transition:all .18s ease}
+.tab.active{background:linear-gradient(115deg,#d8f4f7,#dfe8ff 58%,#efe0fb)!important;border-color:#c4d9f1!important;color:#25456c!important;box-shadow:0 6px 15px rgba(68,115,170,.11)!important}
+.btn{background:linear-gradient(115deg,#f7d889,#f6b879)!important;color:#3b3423!important;border-radius:13px!important;box-shadow:0 6px 14px rgba(204,144,52,.15)!important;font-weight:850}
+.btn.secondary{background:linear-gradient(120deg,#e6f5fb,#e9efff)!important;color:#34547c!important;border-color:#d2e0f0!important}
+.btn.danger{background:linear-gradient(120deg,#fff0f2,#ffe4ec)!important;color:#a23c53!important;border-color:#f2c9d5!important}
+input,select,textarea{border-radius:12px!important;border:1px solid #cbd9e9!important;box-shadow:inset 0 1px 2px rgba(35,60,100,.025);background:#fff!important;color:#17233b!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(43,154,185,.18)!important;border-color:#41a9be!important}
+.field label{color:#536782!important;font-weight:700}
+.notice{background:linear-gradient(120deg,#eef9ff,#f4f0ff)!important;border-color:#d9e6f5!important;color:#435b79!important}
+.tag{background:linear-gradient(120deg,#fff5dc,#fff0e3)!important;color:#94601e!important;border:1px solid #f2dfb9}
+.bar{background:#e9eff6!important}.bar i{background:linear-gradient(90deg,#20b8c4,#5984ed,#a169ce)!important}
+.range-btn{border-radius:12px!important;background:#fff!important;color:#536782!important;border-color:#dce5f0!important}.range-btn.active{background:linear-gradient(120deg,#d9f2f6,#e5eaff)!important;color:#2e4f75!important;border-color:#c9dcef!important}
+.trend-kpi{background:linear-gradient(145deg,#effaff,#f1f4ff)!important;border:1px solid #dbe7f5!important;border-radius:16px!important}.trend-kpi b{color:#29476d!important}.trend-kpi span{color:#627a94!important}
+.chart-legend{color:#536782!important}.analysis-legend{color:#435a77!important}
+.item{border-color:#e4ebf4!important}.amount{color:#213a5f!important}
+#cashflow .item.sortable-row{background:linear-gradient(145deg,#fff,#f4faff)!important;border:1px solid #dfe9f5!important;box-shadow:0 5px 15px rgba(46,77,122,.045)!important;border-radius:17px!important}
+.sort-handle{background:linear-gradient(145deg,#e9f8fa,#edf1ff)!important;border-color:#d3e2f1!important;color:#426b94!important;border-radius:11px!important}
+.recurring-field{background:linear-gradient(120deg,#eafaf4,#edf6ff)!important;border-color:#c9e7dc!important;border-radius:17px!important}
+.recurring-label{color:#17745a!important}.recurring-label input{accent-color:#18a47b!important}
+.recurring-tag{background:linear-gradient(120deg,#dff7ed,#e5f3ff)!important;color:#17745a!important;border-color:#c6e8dc!important}
+.cashflow-month-note{background:linear-gradient(120deg,#eaf8ff,#f2efff)!important;border-color:#d7e4f4!important;color:#425a77!important;border-radius:17px!important}
+#editor,#cashflowEditor{border-radius:24px!important;background:linear-gradient(160deg,#fff,#f8fbff)!important}
+.analysis-donut{box-shadow:0 12px 32px rgba(45,75,120,.12)}
+.toast{background:linear-gradient(120deg,#dff7ed,#e4f3ff)!important;color:#1d6551!important;border:1px solid #c7e8da}
+@media(max-width:680px){.hero{padding:22px!important}.tab{padding:9px 12px!important}.wrap{padding:15px 13px 60px}}
+
 </style></head><body><div id="login" class="login card"><div class="eyebrow">私人家庭財富管理</div><h1>ARMANDO <span style="color:var(--gold)">WEALTH</span></h1><p class="muted">你的私人家庭財富管理中心</p><div id="setupArea" class="hidden"><p>首次使用：設定一組獨立密碼。資料將以此密碼加密後儲存在本機。</p><div class="field"><label>設定密碼（至少 8 個字元）</label><input id="newPin" type="password" autocomplete="new-password"></div><div class="field" style="margin-top:10px"><label>再次輸入密碼</label><input id="newPin2" type="password" autocomplete="new-password"></div><button class="btn" style="width:100%;margin-top:14px" onclick="setupVault()">建立私人資料庫</button></div><div id="unlockArea" class="hidden"><div class="field"><label>私人密碼</label><input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlockVault()"></div><button class="btn" style="width:100%;margin-top:14px" onclick="unlockVault()">解鎖財富總覽</button></div><p class="notice" style="margin-top:18px">隱私提醒：這個版本不會把財務資料上傳至 GitHub。請務必記住密碼並定期匯出加密備份；忘記密碼且沒有備份，資料將無法復原。</p></div>
-<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD · V3.3.2</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
+<div id="app" class="wrap hidden"><header class="top"><div><div class="brand">ARMANDO <span>WEALTH</span></div><div class="sub">私人家庭財富管理 MANAGEMENT · BASE TWD · V3.3.3</div></div><div class="row"><span class="pill">本機加密</span><button class="btn secondary small" onclick="lockApp()">鎖定</button></div></header><nav class="tabs"><button class="tab active" data-tab="overview" onclick="showTab('overview',this)">總覽</button><button class="tab" data-tab="assets" onclick="showTab('assets',this)">資產明細</button><button class="tab" data-tab="analysis" onclick="showTab('analysis',this)">資產分析</button><button class="tab" data-tab="cashflow" onclick="showTab('cashflow',this)">現金流紀錄</button><button class="tab" data-tab="rates" onclick="showTab('rates',this)">匯率設定</button><button class="tab" data-tab="backup" onclick="showTab('backup',this)">備份與安全</button></nav>
 <section id="overview"><div class="hero"><div class="eyebrow">總淨資產 · TWD</div><div class="big" id="netWorth">NT$0</div><div class="muted" id="valuationDate">依照目前資產估值及匯率換算</div><div class="stats"><div class="stat"><span class="muted">總資產</span><b id="totalAssets">NT$0</b></div><div class="stat"><span class="muted">總負債</span><b id="totalDebt">NT$0</b></div><div class="stat"><span class="muted">資產項目</span><b id="assetCount">0</b></div></div></div>
 <div class="card trend-card"><div class="sectionhead" style="margin:0 0 12px"><div><h3 style="margin:0">財富成長趨勢</h3><div class="muted" style="font-size:11px;margin-top:5px">只呈現已保存的歷史快照，不推估缺失月份</div></div><div class="trend-toolbar"><button class="range-btn active" data-range="12m" onclick="setTrendRange('12m',this)">12個月</button><button class="range-btn" data-range="3y" onclick="setTrendRange('3y',this)">3年</button><button class="range-btn" data-range="5y" onclick="setTrendRange('5y',this)">5年</button><button class="range-btn" data-range="all" onclick="setTrendRange('all',this)">全部</button></div></div>
 <div class="trend-kpis"><div class="trend-kpi"><span>最近快照淨資產</span><b id="trendLatest">—</b></div><div class="trend-kpi"><span>期間淨資產變化</span><b id="trendChange">—</b></div><div class="trend-kpi"><span>期間變化率</span><b id="trendRate">—</b></div></div>
