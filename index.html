@@ -104,7 +104,7 @@ input::placeholder,textarea::placeholder{color:#64748b!important}
 .item{background:#fff!important;border-color:#e2e8f0!important}
 .amount{color:#172033!important}.trend-svg text{fill:#334155!important}.trend-svg line{stroke:#cbd5e1!important}
 #editor,#cashflowEditor{background:#fff!important;color:#172033!important}
-.sort-handle{touch-action:none;user-select:none;cursor:grab;display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:38px;color:#475569;border:1px solid #dbe3ec;border-radius:9px;background:#f8fafc;font-size:20px;margin-right:8px}.sort-handle:active{cursor:grabbing;background:#e2e8f0}
+.sort-handle{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:38px;color:#475569;border:1px solid #dbe3ec;border-radius:9px;background:#f8fafc;font-size:20px;margin-right:8px}.sort-handle:active{cursor:grabbing;background:#e2e8f0}
 .sortable-row{display:flex!important;align-items:center}.sortable-row.dragging{opacity:.4}.sortable-row.drop-target{outline:2px solid #3b82f6}
 .analysis-donut{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:12px auto;display:grid;place-items:center;box-shadow:0 8px 25px rgba(15,23,42,.1)}.analysis-donut-inner{width:55%;height:55%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#172033;text-align:center;box-shadow:inset 0 0 0 1px #e2e8f0}
 .analysis-legend{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin:8px 0;font-size:13px;color:#334155}.analysis-color{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:7px}
@@ -217,8 +217,48 @@ function renderCashflows(){
 }
 async function deleteCashflow(id){if(!confirm('確定刪除這筆現金流紀錄？'))return;state.cashflows=(state.cashflows||[]).filter(x=>x.id!==id);await persist();renderCashflows();toast('現金流紀錄已刪除')}
 
-// Pointer-based touch/mouse sorting: order persists in encrypted state.
-function attachSortable(container,collection){if(!container)return;container.querySelectorAll('.sort-handle').forEach(h=>{h.onpointerdown=e=>{e.preventDefault();const row=h.closest('[data-sort-id]');if(!row)return;h.setPointerCapture?.(e.pointerId);row.classList.add('dragging');let active=row;const move=ev=>{const rows=[...container.querySelectorAll('[data-sort-id]:not(.dragging)')];const target=rows.find(r=>{const b=r.getBoundingClientRect();return ev.clientY<b.top+b.height/2});if(target)container.insertBefore(active,target);else container.appendChild(active)};const finish=async()=>{row.classList.remove('dragging');h.onpointermove=null;h.onpointerup=null;const ids=[...container.querySelectorAll('[data-sort-id]')].map(r=>r.dataset.sortId);if(collection==='assets'){const visible=new Set(ids);let reordered=ids.map(id=>state.assets.find(a=>a.id===id)).filter(Boolean);let other=state.assets.filter(a=>!visible.has(a.id));if(($('filterType')?.value||'all')==='all')state.assets=reordered;else{let slots=state.assets.map(a=>a.kind===($('filterType').value)?null:a);let it=reordered[Symbol.iterator]();state.assets=slots.map(x=>x===null?it.next().value:x)} }else{const visible=new Set(ids);const ordered=ids.map(id=>state.cashflows.find(x=>x.id===id)).filter(Boolean);let slots=state.cashflows.map(x=>visible.has(x.id)?null:x);let it=ordered[Symbol.iterator]();state.cashflows=slots.map(x=>x===null?it.next().value:x)}await persist();toast('排序已保存');};h.onpointermove=move;h.onpointerup=finish;h.onpointercancel=finish;};});}
+// Touch-first robust sorting for iOS Safari / installed PWA and desktop pointer.
+function attachSortable(container,collection){
+ if(!container)return;
+ container.querySelectorAll('.sort-handle').forEach(h=>{
+  h.onpointerdown=e=>{
+   if(e.button!==undefined && e.button!==0)return;
+   e.preventDefault();e.stopPropagation();
+   const row=h.closest('[data-sort-id]');if(!row)return;
+   const pointerId=e.pointerId;let finished=false;
+   row.classList.add('dragging');
+   const move=ev=>{
+    if(ev.pointerId!==pointerId)return;
+    ev.preventDefault();
+    const others=[...container.querySelectorAll('[data-sort-id]:not(.dragging)')];
+    let target=null;
+    for(const r of others){const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){target=r;break}}
+    if(target)container.insertBefore(row,target);else container.appendChild(row);
+   };
+   const finish=async ev=>{
+    if(finished || (ev && ev.pointerId!==pointerId))return;finished=true;
+    document.removeEventListener('pointermove',move,true);
+    document.removeEventListener('pointerup',finish,true);
+    document.removeEventListener('pointercancel',finish,true);
+    row.classList.remove('dragging');
+    const ids=[...container.querySelectorAll('[data-sort-id]')].map(r=>r.dataset.sortId);
+    if(collection==='assets'){
+      const visibleIds=new Set(ids),ordered=ids.map(id=>state.assets.find(a=>a.id===id)).filter(Boolean);
+      const filter=$('filterType')?.value||'all';
+      if(filter==='all')state.assets=ordered;
+      else {let iterator=ordered[Symbol.iterator]();state.assets=state.assets.map(a=>visibleIds.has(a.id)?iterator.next().value:a)}
+    }else if(collection==='cashflows'){
+      const visibleIds=new Set(ids),ordered=ids.map(id=>state.cashflows.find(x=>x.id===id)).filter(Boolean);
+      let iterator=ordered[Symbol.iterator]();state.cashflows=state.cashflows.map(x=>visibleIds.has(x.id)?iterator.next().value:x);
+    }
+    await persist();toast('排序已保存');
+   };
+   document.addEventListener('pointermove',move,true);
+   document.addEventListener('pointerup',finish,true);
+   document.addEventListener('pointercancel',finish,true);
+  };
+ });
+}
 function renderAnalysis(){if(!$('analysisPie'))return;const palette=['#2563eb','#059669','#7c3aed','#d97706','#db2777','#0891b2','#65a30d','#ea580c','#4f46e5','#64748b'];let t=totals(),cats={},curr={};state.assets.filter(a=>a.kind==='asset').forEach(a=>{cats[a.category]=(cats[a.category]||0)+twd(a);curr[a.currency]=(curr[a.currency]||0)+twd(a)});let ce=Object.entries(cats).sort((a,b)=>b[1]-a[1]),cu=Object.entries(curr).sort((a,b)=>b[1]-a[1]),total=ce.reduce((s,x)=>s+x[1],0);let pos=0,segments=ce.map((x,i)=>{let start=pos;pos+=total?x[1]/total*100:0;return `${palette[i%palette.length]} ${start}% ${pos}%`});$('analysisPie').innerHTML=ce.length?`<div class="analysis-donut" style="background:conic-gradient(${segments.join(',')})"><div class="analysis-donut-inner"><b style="font-size:19px">${ce.length}</b><span style="font-size:12px">資產類別</span><span style="font-size:11px;margin-top:4px">${fmtShort(total)}</span></div></div>${ce.map(([k,v],i)=>`<div class="analysis-legend"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><b>${fmtShort(v)}</b><span>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')}`:'<div class="empty">尚無資產資料</div>';const max=Math.max(1,...ce.map(x=>x[1]));$('analysisBars').innerHTML=ce.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${esc(k)}</span><div class="analysis-bar"><i style="width:${v/max*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';const cm=Math.max(1,...cu.map(x=>x[1]));$('analysisCurrency').innerHTML=cu.map(([k,v],i)=>`<div class="analysis-bar-row"><span>${k}</span><div class="analysis-bar"><i style="width:${v/cm*100}%;background:${palette[i%palette.length]}"/></div><span class="val" style="text-align:right">${fmtShort(v)}<br>${total?(v/total*100).toFixed(1):0}%</span></div>`).join('')||'<div class="empty">尚無資產資料</div>';$('analysisDetail').innerHTML=ce.map(([k,v],i)=>`<div class="item"><span><i class="analysis-color" style="background:${palette[i%palette.length]}"></i>${esc(k)}</span><div style="text-align:right"><b>${fmt(v)}</b><div class="muted" style="font-size:12px">${total?(v/total*100).toFixed(2):0}%</div></div></div>`).join('')||'<div class="empty">尚無資產資料</div>';}
 
 async function fetchLatestRates(){const btn=$('fetchRatesBtn');if(btn){btn.disabled=true;btn.textContent='更新中…'}try{const res=await fetch('https://api.frankfurter.dev/v1/latest?base=TWD');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const targets=CURRENCIES.filter(c=>c!=='TWD');for(const c of targets){const perTwd=data.rates?.[c];if(perTwd&&Number(perTwd)>0)state.rates[c]=1/Number(perTwd)}state.rates.TWD=1;await persist();renderRates();renderAll();$('rateUpdated').textContent='資料日期：'+(data.date||'最新可用日期')+' · 更新成功';$('rateStatus').textContent='自動更新成功';toast('最新參考匯率已更新並保存')}catch(e){$('rateUpdated').textContent='更新失敗：請檢查網路，或繼續手動設定匯率';$('rateStatus').textContent='更新失敗';toast('匯率抓取失敗，現有匯率未更動')}finally{if(btn){btn.disabled=false;btn.textContent='↻ 更新最新匯率'}}}
